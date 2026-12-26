@@ -10,11 +10,11 @@
 }
 :host(:not(:popover-open)) { display: none; }
 .stack { display: flex; flex-direction: column; gap: .45em; width: 22.5em; font: 400 1em/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+/* No backdrop-filter or blend mode here: for those, Chrome has to draw the whole video itself, and its colours change while a card is up. */
 .card {
   position: relative; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
   padding: .55em .6em .75em .95em; border-radius: .95em; color: #fff;
-  background: linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / 0) 60%), rgb(0 0 0 / var(--shade, .66));
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  background: linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / 0) 60%), rgb(0 0 0 / var(--shade, .76));
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), inset 0 1px 0 rgb(255 255 255 / .14), 0 .5em 1.6em rgb(0 0 0 / .28);
   animation: arrive .32s cubic-bezier(.2, 1.1, .3, 1);
 }
@@ -137,7 +137,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     el.replaceChildren(row);
     return undo;
   }
-  var SHADES = { light: 0.5, medium: 0.66, dark: 0.82 };
+  var SHADES = { light: 0.62, medium: 0.76, dark: 0.88 };
   var cardFontSize = (videoWidth, scale) => `${(Math.min(19, Math.max(13, videoWidth * 98e-4)) * scale).toFixed(2)}px`;
 
   // src/content/overlay.ts

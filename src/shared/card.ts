@@ -87,5 +87,5 @@ export function fillKnown(el: HTMLElement, word: string) {
   return undo;
 }
 
-export const SHADES: Record<Shade, number> = { light: 0.5, medium: 0.66, dark: 0.82 };
+export const SHADES: Record<Shade, number> = { light: 0.62, medium: 0.76, dark: 0.88 };
 export const cardFontSize = (videoWidth: number, scale: number) => `${(Math.min(19, Math.max(13, videoWidth * 0.0098)) * scale).toFixed(2)}px`;

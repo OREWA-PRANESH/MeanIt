@@ -198,7 +198,7 @@ await t.step('settings change the card in the preview', async () => {
   await lib.screenshot({ path: `${shots}/settings.png` });
   await lib.evaluate(() => { document.querySelector('input[name=shade][value=dark]').click(); document.querySelector('input[name=maxCards][value="3"]').click(); });
   await until(async () => { const s = await stored('settings'); return s.shade === 'dark' && s.maxCards === 3; }, 'saved');
-  await until(() => lib.evaluate(() => { const h = document.querySelector('#preview-card > div'); return h.style.getPropertyValue('--shade') === '0.82' && h.shadowRoot.querySelectorAll('.card').length === 3; }), 'preview');
+  await until(() => lib.evaluate(() => { const h = document.querySelector('#preview-card > div'); return h.style.getPropertyValue('--shade') === '0.88' && h.shadowRoot.querySelectorAll('.card').length === 3; }), 'preview');
 });
 await t.step('narrow window', async () => {
   const p = await open('library', 390, 800);

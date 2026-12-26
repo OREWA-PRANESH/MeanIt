@@ -87,6 +87,21 @@ await t.step('a card stays as long as the settings say', async () => {
   assert.ok(stayed > 1500, `${stayed} ms`);
   return `2 s chosen, stayed ${(stayed / 1000).toFixed(1)} s`;
 });
+await t.step('the card never uses an effect on the picture behind it: Chrome would then draw the whole video in other colours', async () => {
+  await say('A truly lugubrious song.');
+  await waitWord(page, 'lugubrious');
+  const effects = await page.evaluate(() => {
+    const host = document.querySelector('[data-meanit-overlay]'), found = [];
+    for (const el of [host, ...host.shadowRoot.querySelectorAll('*')]) for (const part of [null, '::before', '::after', '::backdrop']) {
+      const s = getComputedStyle(el, part);
+      for (const [name, none] of [['backdropFilter', 'none'], ['mixBlendMode', 'normal']]) if (s[name] && s[name] !== none) found.push(`${el.className || el.tagName}${part ?? ''} ${name}: ${s[name]}`);
+    }
+    return found;
+  });
+  assert.deepEqual(effects, []);
+  await page.keyboard.press('KeyX');
+  await until(async () => (await cards(page)).length === 0, 'closed');
+});
 await t.step('does not repeat a word it just explained', async () => {
   await say('What an ominous and preposterous idea.');
   await sleep(700);

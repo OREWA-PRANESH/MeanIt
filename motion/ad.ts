@@ -21,7 +21,7 @@ const host = $('card'), root = host.attachShadow({ mode: 'open' }), sheet = new 
 sheet.replaceSync(css + '.card, .saved .save svg { animation: none; } button { transition: none; } .card { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), inset 0 1px 0 rgb(255 255 255 / .18), 0 .5em 1.8em rgb(0 0 0 / .42); }');
 root.adoptedStyleSheets = [sheet];
 stack.className = 'stack'; stack.append(card); root.append(stack);
-css_(host, { display: 'block', position: 'absolute', '--shade': 0.66 });
+css_(host, { display: 'block', position: 'absolute', '--shade': 0.76 });
 
 const pic = $('pic') as HTMLCanvasElement, ctx = pic.getContext('2d')!;
 const frames: Record<string, Blob[]> = {};
